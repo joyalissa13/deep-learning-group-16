@@ -32,7 +32,7 @@ class LibriMixDataset(Dataset):
             "id": mixture_path.stem,
         }
         
-def collate_librimix(examples):
+def make_librimix_batch(examples):
     lengths = [example["mixture"].shape[-1] for example in examples]
     max_length = max(lengths)
 
