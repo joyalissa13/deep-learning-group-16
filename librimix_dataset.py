@@ -13,7 +13,7 @@ class LibriMixDataset(Dataset):
         self.mixtures = sorted((self.split_dir / "mix_clean").glob("*.wav"))
 
         if not self.mixtures:
-            raise FileNotFoundError(f"Keine WAV-Dateien in {self.split_dir / 'mix_clean'}")
+            raise FileNotFoundError(f"No WAV-Files in {self.split_dir / 'mix_clean'}")
 
     def __len__(self):
         return len(self.mixtures)

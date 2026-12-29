@@ -32,3 +32,7 @@ batch = next(iter(train_loader))
 print(batch["mixture"].shape)  # [batch, samples]
 print(batch["sources"].shape)  # [batch, 2, samples]
 ```
+
+`make_librimix_batch` groups examples into a batch and pads shorter recordings with zeros to match the longest recording in that batch. Use `batch["lengths"]` to exclude padding when computing the training loss.
+
+Use `train-100` for training, `dev` for validation, and `test` for final evaluation. Set `shuffle=False` for validation and testing.
