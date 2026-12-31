@@ -1,3 +1,4 @@
+"""Load Libri2Mix examples and combine them into padded training batches."""
 from pathlib import Path
 
 import soundfile as sf
@@ -6,8 +7,8 @@ from torch.utils.data import Dataset
 
 from torch.nn.functional import pad
 
-
 class LibriMixDataset(Dataset):
+    """Load a mixture and its two reference tracks from a Libri2Mix split."""
     def __init__(self, root, split):
         self.split_dir = Path(root) / split
         self.mixtures = sorted((self.split_dir / "mix_clean").glob("*.wav"))
@@ -33,6 +34,10 @@ class LibriMixDataset(Dataset):
         }
         
 def make_librimix_batch(examples):
+    """Combines multiple audio examples into a batch. 
+    
+    Recordings with different sample sizes get padded with zeros to match the longest recording in the batch.
+    """
     lengths = [example["mixture"].shape[-1] for example in examples]
     max_length = max(lengths)
 
